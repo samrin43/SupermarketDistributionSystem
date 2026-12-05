@@ -1,5 +1,7 @@
 package retail;
 
+import java.util.List;
+
 public class App {
     public static void main(String[] args) {
         InventoryManager manager = new InventoryManager();
@@ -61,6 +63,12 @@ public class App {
         System.out.println("\nDISTRIBUTION CENTRES HOLDING MILK");
         for (DistributionCentre centre : manager.findStockSources("P001")) {
             System.out.println(centre);
+        }
+
+        System.out.println("\nProducts in the Grocery Category:");
+        List<Product> groceryProducts = manager.searchProductsByCategory(Category.GROCERY);
+        for (Product product : groceryProducts) {
+            System.out.println(product);
         }
 
         System.out.println("===================================");

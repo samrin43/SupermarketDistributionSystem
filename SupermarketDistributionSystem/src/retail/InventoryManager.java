@@ -183,4 +183,15 @@ public class InventoryManager {
     public List<DistributionCentre> getAllCentres() {
         return new ArrayList<>(centres.values());
     }
+
+    // Search for products by category.
+    public List<Product> searchProductsByCategory(Category category) {
+        List<Product> results = new ArrayList<>();
+        for (Product product : products.values()) {
+            if (product.getCategory() == category) {
+                results.add(product);
+            }
+        }
+        return results;
+    }
 }
