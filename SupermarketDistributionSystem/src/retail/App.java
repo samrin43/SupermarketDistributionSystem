@@ -1,5 +1,6 @@
 package retail;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class App {
@@ -24,7 +25,7 @@ public class App {
 
         // Add distribution centres.
         DistributionCentre centre1 = new DistributionCentre("DC001", "London Distribution Centre", "London");
-        manager.addDistributionCenter(centre1);
+        manager.addDistributionCentre(centre1);
 
         // Add stores.
         Store store1 = new Store("S001", "Manchester Supermarket", "Manchester");
@@ -71,6 +72,35 @@ public class App {
             System.out.println(product);
         }
 
+        System.out.println("========STOCK REPLENISHMENT========");
+
+        RequestManager requestManager = new RequestManager();
+        LocalDateTime now = LocalDateTime.now();
+        ReplenishmentRequest request1 = new ReplenishmentRequest("REQ001", "S001", "P001", 100, 20, Priority.URGENT, now, now.plusHours(4), 150);
+        ReplenishmentRequest request2 = new ReplenishmentRequest("REQ002", "S002", "P001", 200, 50, Priority.MEDIUM, now, now.plusDays(2), 100);
+
+        requestManager.registerRequest(request1);
+        requestManager.registerRequest(request2);
+
+        System.out.println("\nPending requests:");
+        for (ReplenishmentRequest request : requestManager.getPendingRequests()) {
+            System.out.println(request);
+        }
+
+        System.out.println("\nProcessing requests:");
+        List<ReplenishmentRequest> processed = requestManager.processRequests("DC001", manager);
+        System.out.println("\nRequest processing results:");
+        for (ReplenishmentRequest request : processed) {
+            System.out.println(request);
+            if (request.isFulfilled()) {
+                System.out.println("Status: Fully fulfilled.");
+            } else {
+                System.out.println("Status: Partially fulfilled.");
+            }
+        }
+
+        System.out.println("\nRequest still pending:" + requestManager.getPendingRequestCount());
+        
         System.out.println("===================================");
         System.out.println("==System INITIALISED SUCCESSFULLY==");
         System.out.println("===================================");

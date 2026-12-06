@@ -81,10 +81,10 @@ public class InventoryManager {
         return true;
     }
 
-    // Add a Distribution Center.
-    public boolean addDistributionCenter(DistributionCentre centre) {
+    // Add a Distribution Centre.
+    public boolean addDistributionCentre(DistributionCentre centre) {
         if (centre == null || centres.containsKey(centre.getCentreId()) || stores.containsKey(centre.getCentreId())) {
-            return false; // Center already exists or is null
+            return false; // Centre already exists or is null
         }
         centres.put(centre.getCentreId(), centre);
         return true;
@@ -115,7 +115,7 @@ public class InventoryManager {
         return true;
     }
 
-    // Update stock to an exact quantity.
+    // Update stock to an exact quantity.*
     public boolean updateStock(String productId, String locationId, int quantity) {
         if (quantity < 0 || !products.containsKey(productId)) {
             return false; // Invalid quantity or product does not exist
@@ -135,7 +135,7 @@ public class InventoryManager {
         return true;
     }
 
-    // Find stock quantity at a particular location.
+    // Find stock quantity at a particular location.*
     public int getStock(String productId, String locationId) {
         StockRecord record = stockRecords.get(stockKey(productId, locationId));
         return record == null ? 0 : record.getQuantity();
