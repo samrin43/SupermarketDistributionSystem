@@ -3,9 +3,9 @@ import java.time.LocalDateTime;
 
 public class ReplenishmentRequest {
 
-    private String requestID;
-    private String storeID;
-    private String productID;
+    private String requestId;
+    private String storeId;
+    private String productId;
 
     private int requestedQuantity;
     private int currentStock;
@@ -18,13 +18,13 @@ public class ReplenishmentRequest {
     private int expectedDemand; 
     private int allocatedQuantity; 
 
-    public ReplenishmentRequest(String requestID, String storeID, 
-        String productID, int requestedQuantity, 
+    public ReplenishmentRequest(String requestId, String storeId, 
+        String productId, int requestedQuantity, 
         int currentStock, Priority priority, 
         LocalDateTime requestDate, LocalDateTime deadline, int expectedDemand) {
 
-        if (requestID == null || requestID.isBlank() 
-            || storeID == null || storeID.isBlank() || productID == null || productID.isBlank()) {
+        if (requestId == null || requestId.isBlank() 
+            || storeId == null || storeId.isBlank() || productId == null || productId.isBlank()) {
             throw new IllegalArgumentException("IDs cannot be empty.");
         }
         
@@ -39,9 +39,9 @@ public class ReplenishmentRequest {
             throw new IllegalArgumentException("Deadline cannot be before the request date.");
         }
         
-        this.requestID = requestID;
-        this.storeID = storeID;
-        this.productID = productID;
+        this.requestId = requestId;
+        this.storeId = storeId;
+        this.productId = productId;
         this.requestedQuantity = requestedQuantity;
         this.currentStock = currentStock;
         this.priority = priority;
@@ -51,16 +51,16 @@ public class ReplenishmentRequest {
         this.allocatedQuantity = 0;
     }
 
-    public String getRequestID() {
-        return requestID;
+    public String getRequestId() {
+        return requestId;
     }
 
-    public String getStoreID() {
-        return storeID;
+    public String getStoreId() {
+        return storeId;
     }
 
-    public String getProductID() {
-        return productID;
+    public String getProductId() {
+        return productId;
     }
 
     public int getRequestedQuantity() {
@@ -108,9 +108,9 @@ public class ReplenishmentRequest {
 
     @Override
     public String toString() {
-        return "RequestID: " + requestID +
-                ", Store: " + storeID +
-                ", Product: " + productID +
+        return "RequestID: " + requestId +
+                ", Store: " + storeId +
+                ", Product: " + productId +
                 ", Requested: " + requestedQuantity +
                 ", Allocated: " + allocatedQuantity +
                 ", priority: " + priority +

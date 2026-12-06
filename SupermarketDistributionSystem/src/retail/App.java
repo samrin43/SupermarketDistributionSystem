@@ -100,7 +100,35 @@ public class App {
         }
 
         System.out.println("\nRequest still pending:" + requestManager.getPendingRequestCount());
-        
+
+        System.out.println("\nSTOCK ALLOCATION AND OPTIMIZATION");
+        StockAllocationManager allocationManager = new StockAllocationManager();
+        manager.updateStock("P001", "DC001", 500);
+        ReplenishmentRequest allocationRequest1 = new ReplenishmentRequest("REQ101", "S001", "P001", 300, 10, Priority.URGENT, now, now.plusHours(4), 180);
+        ReplenishmentRequest allocationRequest2 = new ReplenishmentRequest("REQ102", "S002", "P001", 250, 25, Priority.HIGH, now, now.plusDays(1), 150);
+        ReplenishmentRequest allocationRequest3 = new ReplenishmentRequest("REQ103", "S003", "P001", 200, 60, Priority.MEDIUM, now, now.plusDays(2), 100);
+        List<ReplenishmentRequest> allocationRequests = new java.util.ArrayList<>();
+       
+        allocationRequests.add(allocationRequest1);
+        allocationRequests.add(allocationRequest2);
+        allocationRequests.add(allocationRequest3);
+
+        System.out.println("\nRequest before allocation:");
+        for (ReplenishmentRequest request : allocationRequests) {
+            System.out.println(request);
+        }
+
+        List<ReplenishmentRequest> allocationResults = allocationManager.allocateRequests("P001", "DC001", allocationRequests, manager);
+        System.out.println("\n======Allocation Results:========");
+        for (ReplenishmentRequest request : allocationResults) {
+            System.out.println(request);
+        }
+        System.out.println("\n=========Final Inventory=========");
+        System.out.println("DC001 stock: " + manager.getStock("P001", "DC001"));
+        System.out.println("S001 stock: " + manager.getStock("P001", "S001"));
+        System.out.println("S002 stock: " + manager.getStock("P001", "S002"));
+        System.out.println("S003 stock: " + manager.getStock("P001", "S003"));
+
         System.out.println("===================================");
         System.out.println("==System INITIALISED SUCCESSFULLY==");
         System.out.println("===================================");

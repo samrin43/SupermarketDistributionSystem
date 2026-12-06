@@ -23,12 +23,12 @@ public class RequestManager {
         if (request == null) {
             return false;
         }
-        if (requestIds.contains(request.getRequestID())) {
+        if (requestIds.contains(request.getRequestId())) {
             System.out.println("Request ID already exists.");
             return false; // Duplicate request ID
         }
         pendingRequests.offer(request);
-        requestIds.add(request.getRequestID());
+        requestIds.add(request.getRequestId());
 
         System.out.println("Request registered successfully.");
         return true;
@@ -54,28 +54,28 @@ public class RequestManager {
             }
 
             int remaining = request.getRemainingQuantity();
-            int availableStock = inventory.getStock(request.getProductID(), centreID);
+            int availableStock = inventory.getStock(request.getProductId(), centreID);
             int quantityToAllocate = Math.min(remaining, availableStock);
 
             if (quantityToAllocate > 0) {
                 int newCentreStock = availableStock - quantityToAllocate;
-                int currentStoreStock = inventory.getStock(request.getProductID(), request.getStoreID());
+                int currentStoreStock = inventory.getStock(request.getProductId(), request.getStoreId());
                 int newStoreStock = currentStoreStock + quantityToAllocate;
 
-                boolean centreUpdated = inventory.updateStock(request.getProductID(), centreID, newCentreStock);
-                boolean storeUpdated = inventory.updateStock(request.getProductID(), request.getStoreID(), newStoreStock);
+                boolean centreUpdated = inventory.updateStock(request.getProductId(), centreID, newCentreStock);
+                boolean storeUpdated = inventory.updateStock(request.getProductId(), request.getStoreId(), newStoreStock);
                 if (centreUpdated && storeUpdated) {
                     request.setAllocatedQuantity(request.getAllocatedQuantity() + quantityToAllocate);
                 }else {
-                    System.out.println("Stock update  failed for request " + request.getRequestID());
+                    System.out.println("Stock update  failed for request " + request.getRequestId());
                 }
             }
             
             processedRequests.add(request);
             if (request.isFulfilled()) {
-                System.out.println("Request " + request.getRequestID() + "fully fulfilled.");
+                System.out.println("Request " + request.getRequestId() + "fully fulfilled.");
             }else {
-                System.out.println("Request " + request.getRequestID() + " partially fulfilled. Remaining: " + request.getRemainingQuantity());
+                System.out.println("Request " + request.getRequestId() + " partially fulfilled. Remaining: " + request.getRemainingQuantity());
                 pendingRequests.offer(request); // Re-add to the queue for future processing
             }
         }
@@ -86,5 +86,8 @@ public class RequestManager {
     public int getPendingRequestCount() {
         return pendingRequests.size();
     }
-    
+
+    public void removeFulfilledRequests() {
+        pendingRequests.removeIf(ReplenishmentRequest::isFulfilled);
+    }
 }
